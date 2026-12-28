@@ -1,455 +1,649 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curlycolons | Engineering Portfolio</title>
 
-  <title>Curlycolons | Engineering Portfolio</title>
+<style>
+:root {
+  --bg: #171717;
+  --header: #202020;
+  --card: #252525;
+  --intro: #292521;
+  --text: #eeeeee;
+  --muted: #c2b8ad;
+  --accent: #e69a52;
+  --accent-hover: #ffb66f;
+  --border: #514235;
+  --tag: #443326;
+  --button-text: #171717;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+body.light {
+  --bg: #f5f1eb;
+  --header: #ffffff;
+  --card: #ffffff;
+  --intro: #eee4d8;
+  --text: #292521;
+  --muted: #665c52;
+  --accent: #a95620;
+  --accent-hover: #834018;
+  --border: #d8c7b5;
+  --tag: #f0dfcd;
+  --button-text: #ffffff;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1220;
-      color: #e5e7eb;
-      line-height: 1.7;
-    }
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    header {
-      background: #111c30;
-      padding: 25px 8%;
-      border-bottom: 1px solid #263750;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
 
-    header h1 {
-      margin: 0;
-      color: #60a5fa;
-      font-size: 32px;
-    }
+header {
+  background: var(--header);
+  padding: 40px 8% 25px;
+  border-bottom: 2px solid var(--border);
+  text-align: center;
+}
 
-    header p {
-      margin: 5px 0 15px;
-      color: #b8c5d8;
-    }
+header h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 44px;
+  letter-spacing: 3px;
+}
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
+header p {
+  color: var(--muted);
+  margin: 8px 0 18px;
+  font-size: 17px;
+}
 
-    nav a {
-      color: #93c5fd;
-      text-decoration: none;
-      font-size: 14px;
-    }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 22px;
+}
 
-    nav a:hover {
-      color: white;
-    }
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
 
-    main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 35px 20px;
-    }
+nav a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
 
-    section {
-      margin-bottom: 45px;
-      scroll-margin-top: 20px;
-    }
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 20px;
+}
 
-    h2 {
-      color: #60a5fa;
-      border-bottom: 2px solid #263750;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-    }
+section {
+  margin-bottom: 50px;
+  scroll-margin-top: 20px;
+}
 
-    h3 {
-      color: #bfdbfe;
-      margin-bottom: 5px;
-    }
+h2 {
+  color: var(--accent);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
 
-    .intro {
-      background: #17243a;
-      padding: 30px;
-      border-radius: 12px;
-      border: 1px solid #30445f;
-    }
+h3 {
+  color: var(--accent);
+  margin-top: 0;
+}
 
-    .intro h2 {
-      border: none;
-      margin-bottom: 10px;
-    }
+p {
+  color: var(--text);
+}
 
-    .subtitle {
-      color: #93c5fd;
-      font-size: 18px;
-    }
+.intro {
+  background: var(--intro);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
 
-    .card {
-      background: #142137;
-      border: 1px solid #30445f;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
+.intro h2 {
+  border: none;
+}
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+.theme-button {
+  background: var(--tag);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+}
 
-    .skill {
-      background: #1e3a5f;
-      color: #bfdbfe;
-      padding: 8px 13px;
-      border-radius: 20px;
-      font-size: 14px;
-    }
+.theme-button:hover {
+  border-color: var(--accent);
+}
 
-    ul {
-      padding-left: 22px;
-    }
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-    li {
-      margin-bottom: 7px;
-    }
+.skill {
+  background: var(--tag);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
 
-    .highlight {
-      color: #60a5fa;
-      font-weight: bold;
-    }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  margin-bottom: 18px;
+  transition: transform 0.2s, border-color 0.2s;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #111c30;
-      color: #94a3b8;
-      font-size: 14px;
-    }
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
 
-    a {
-      color: #93c5fd;
-    }
+details.card {
+  padding: 0;
+  overflow: hidden;
+}
 
-    @media (max-width: 600px) {
-      header {
-        padding: 20px;
-      }
+details summary {
+  cursor: pointer;
+  padding: 22px;
+  color: var(--accent);
+  font-weight: bold;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
 
-      header h1 {
-        font-size: 26px;
-      }
+details summary::-webkit-details-marker {
+  display: none;
+}
 
-      main {
-        padding: 25px 15px;
-      }
+details summary::after {
+  content: "+";
+  font-size: 24px;
+}
 
-      .intro {
-        padding: 20px;
-      }
-    }
-  </style>
+details[open] summary::after {
+  content: "−";
+}
+
+.details-content {
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--border);
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.game-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.game-card h3 {
+  margin-bottom: 10px;
+}
+
+.game-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.game-button {
+  background: var(--tag);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.game-button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.game-result {
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--accent);
+  min-height: 28px;
+}
+
+.reaction-button {
+  background: var(--accent);
+  color: var(--button-text);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.reaction-button.waiting {
+  background: #c17b28;
+  color: white;
+}
+
+.reaction-button.ready {
+  background: #26834a;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--header);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 25px 15px;
+  }
+
+  header h1 {
+    font-size: 34px;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  main {
+    padding: 25px 15px;
+  }
+
+  .intro {
+    padding: 20px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- TOP OF WEBSITE -->
+<header>
+  <h1>Curlycolons</h1>
+  <p>Interested in Engineering, Robotics, and Technology</p>
 
-  <header>
-    <h1>Curlycolons</h1>
+  <button class="theme-button" onclick="toggleTheme()">
+    ☀️ Switch to Light Mode
+  </button>
 
-    <p>Interested in Engineering, Robotics, and Technology</p>
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#robotics">Robotics</a>
+    <a href="#education">Education</a>
+    <a href="#learning">Learning</a>
+    <a href="#games">Mini-Games</a>
+    <a href="#future">Future Goals</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#about">About Me</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#robotics">Robotics</a>
-      <a href="#education">Education</a>
-      <a href="#future">Future Goals</a>
-    </nav>
-  </header>
+<main>
 
-  <main>
+<section id="about" class="intro">
+  <h2>About Me</h2>
+  <p>
+    I am an 8th-grade student who enjoys building,
+    designing, and figuring out how things work.
+    I have always enjoyed creating things, whether
+    it is building with LEGO, making projects out
+    of cardboard, or working on robotics.
+  </p>
+  <p>
+    I especially enjoy solving problems and finding
+    ways to turn my ideas into something real.
+    I am interested in learning more about
+    engineering, computer science, and technology.
+  </p>
+</section>
 
-    <!-- ABOUT ME -->
+<section id="skills">
+  <h2>Skills and Interests</h2>
+  <div class="skills">
+    <span class="skill">Building and Design</span>
+    <span class="skill">Creative Problem-Solving</span>
+    <span class="skill">Robotics</span>
+    <span class="skill">Mechanical Design</span>
+    <span class="skill">Basic Python</span>
+    <span class="skill">Troubleshooting</span>
+    <span class="skill">Working with Materials</span>
+    <span class="skill">Teamwork</span>
+    <span class="skill">Independent Learning</span>
+  </div>
+</section>
 
-    <section id="about" class="intro">
-      <h2>About Me</h2>
+<section id="projects">
+  <h2>Projects and Experience</h2>
+  <p>Click on a project to see more information.</p>
 
-      <p>
-        I am an 8th-grade student who enjoys building,
-        designing, and figuring out how things work.
-        I have always enjoyed creating things, whether
-        it is building with LEGO, making projects out
-        of cardboard, or working on robotics.
-      </p>
+  <details class="card">
+    <summary>LEGO Technic Builds</summary>
+    <div class="details-content">
+      <ul>
+        <li>Built many LEGO Technic sets, including a Corvette, Ford Mustang, Bugatti Bolide, F1 Race Car, Jeep, and Ford GT.</li>
+        <li>Completed the Ford GT at age 11, despite the set being recommended for ages 18 and up.</li>
+        <li>Built the entire model independently without making any mistakes.</li>
+        <li>Developed an interest in understanding how different mechanical parts work together.</li>
+      </ul>
+      <p><strong>What I learned:</strong> Mechanical systems, patience, following complex instructions, and attention to detail.</p>
+    </div>
+  </details>
 
-      <p>
-        I especially enjoy solving problems and finding
-        ways to turn my ideas into something real.
-        I am interested in learning more about
-        engineering, computer science, and technology.
-      </p>
-    </section>
+  <details class="card">
+    <summary>Independent Cardboard Projects</summary>
+    <div class="details-content">
+      <ul>
+        <li>Designed and built projects entirely from scratch without using instructions or tutorials.</li>
+        <li>Created a suit of knight armor with movable parts.</li>
+        <li>Built a tank model with a rotating barrel and a Nerf dart launcher.</li>
+        <li>Designed and constructed an exoskeleton with a torso and arms that allowed the wearer to move comfortably.</li>
+      </ul>
+      <p><strong>What I learned:</strong> Prototyping, creative design, movement, and working with different materials.</p>
+    </div>
+  </details>
 
-    <!-- SKILLS -->
+  <details class="card">
+    <summary>Transportation Technology</summary>
+    <div class="details-content">
+      <ul>
+        <li>Designed and built bridges, dragsters, parachutes, flat roofs, and amusement park rides.</li>
+        <li>Built a paper house with a flat roof that successfully supported 26 pounds.</li>
+        <li>Learned about structural design, materials, and creating strong, functional projects.</li>
+      </ul>
+      <p><strong>What I learned:</strong> Structural engineering, material strength, stability, and testing designs.</p>
+    </div>
+  </details>
 
-    <section id="skills">
-      <h2>Skills and Interests</h2>
+  <details class="card">
+    <summary>Minecraft Building</summary>
+    <div class="details-content">
+      <ul>
+        <li>Built detailed castles, forts, mansions, and cities.</li>
+        <li>Designed realistic structures with furniture and detailed interior layouts.</li>
+        <li>Developed creativity and planning skills through building projects.</li>
+      </ul>
+      <p><strong>What I learned:</strong> Spatial reasoning, planning, creativity, and architectural design.</p>
+    </div>
+  </details>
+</section>
 
-      <div class="skills">
-        <span class="skill">Building and Design</span>
-        <span class="skill">Creative Problem-Solving</span>
-        <span class="skill">Robotics</span>
-        <span class="skill">Mechanical Design</span>
-        <span class="skill">Basic Python</span>
-        <span class="skill">Troubleshooting</span>
-        <span class="skill">Working with Materials</span>
-        <span class="skill">Teamwork</span>
-        <span class="skill">Independent Learning</span>
-      </div>
-    </section>
+<section id="robotics">
+  <h2>Robotics Experience</h2>
 
-    <!-- PROJECTS -->
+  <details class="card">
+    <summary>VEX Robotics - 5th Grade</summary>
+    <div class="details-content">
+      <ul>
+        <li>Worked with a team to build and program a Mars rover.</li>
+        <li>Helped identify and fix coding errors that initially prevented the robot from working properly.</li>
+        <li>Worked with teammates to improve the robot until it became one of the best-performing robots in the class.</li>
+        <li>Learned the importance of teamwork, patience, and problem-solving.</li>
+      </ul>
+    </div>
+  </details>
 
-    <section id="projects">
-      <h2>Projects and Experience</h2>
+  <details class="card">
+    <summary>VEX Robotics - 8th Grade</summary>
+    <div class="details-content">
+      <ul>
+        <li>Was invited to participate in the 8th-grade VEX Robotics program.</li>
+        <li>Continued exploring robotics and developing engineering skills.</li>
+      </ul>
+    </div>
+  </details>
+</section>
 
-      <div class="card">
-        <h3>LEGO Technic Builds</h3>
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>Relevant Classes and Activities</h3>
+    <ul>
+      <li>Transportation Technology</li>
+      <li>Industrial Arts / Woodworking</li>
+      <li>VEX Robotics</li>
+    </ul>
+  </div>
+</section>
 
-        <ul>
-          <li>
-            Built many LEGO Technic sets, including a
-            Corvette, Ford Mustang, Bugatti Bolide,
-            F1 Race Car, Jeep, and Ford GT.
-          </li>
+<section id="learning">
+  <h2>Independent Learning</h2>
+  <details class="card">
+    <summary>Python Programming</summary>
+    <div class="details-content">
+      <ul>
+        <li>Started independently learning Python.</li>
+        <li>Working on improving programming knowledge and logical thinking skills.</li>
+        <li>Interested in learning how programming can be used in robotics and engineering.</li>
+      </ul>
+    </div>
+  </details>
+</section>
 
-          <li>
-            Completed the Ford GT at age 11, despite
-            the set being recommended for ages 18 and up.
-          </li>
+<section id="games">
+  <h2>Engineering Mini-Games</h2>
+  <p>Take a quick break and test your engineering knowledge!</p>
 
-          <li>
-            Built the entire model independently
-            without making any mistakes.
-          </li>
+  <div class="game-card">
+    <h3>🔺 Challenge 1: Structural Engineering</h3>
+    <p>Which shape is especially useful for creating strong, rigid structures?</p>
+    <div class="game-options">
+      <button class="game-button" onclick="checkShape('circle')">Circle</button>
+      <button class="game-button" onclick="checkShape('triangle')">Triangle</button>
+      <button class="game-button" onclick="checkShape('line')">Straight Line</button>
+    </div>
+    <div id="shape-result" class="game-result"></div>
+  </div>
 
-          <li>
-            Developed an interest in understanding
-            how different mechanical parts work together.
-          </li>
-        </ul>
-      </div>
+  <div class="game-card">
+    <h3>⚙️ Challenge 2: Mechanical Engineering</h3>
+    <p>What can a gear system commonly change?</p>
+    <div class="game-options">
+      <button class="game-button" onclick="checkGear('color')">Machine color</button>
+      <button class="game-button" onclick="checkGear('motion')">Speed and direction of rotation</button>
+      <button class="game-button" onclick="checkGear('weight')">Object weight</button>
+    </div>
+    <div id="gear-result" class="game-result"></div>
+  </div>
 
-      <div class="card">
-        <h3>Independent Cardboard Projects</h3>
+  <div class="game-card">
+    <h3>⚡ Challenge 3: Reaction Test</h3>
+    <p>Click Start. Wait until the button turns green, then click it as quickly as possible!</p>
+    <button id="reaction-button" class="reaction-button" onclick="reactionClick()">
+      Start Reaction Test
+    </button>
+    <div id="reaction-result" class="game-result">
+      Ready when you are!
+    </div>
+  </div>
+</section>
 
-        <ul>
-          <li>
-            Designed and built projects entirely from
-            scratch without using instructions or tutorials.
-          </li>
+<section id="future">
+  <h2>Future Interests and Goals</h2>
+  <div class="card">
+    <p>
+      I hope to continue learning about engineering,
+      robotics, electronics, and computer science.
+      I enjoy taking ideas and figuring out how to
+      make them work in real life.
+    </p>
+    <p>
+      I want to improve my skills, take on more
+      challenging projects, and eventually use
+      what I learn to create solutions to
+      everyday problems.
+    </p>
+    <p>
+      My goal is to become an engineer who creates
+      practical solutions to everyday problems
+      while keeping them as simple, cost-effective,
+      and resourceful as possible.
+    </p>
+  </div>
+</section>
 
-          <li>
-            Created a suit of knight armor with
-            movable parts.
-          </li>
+</main>
 
-          <li>
-            Built a tank model with a rotating barrel
-            and a Nerf dart launcher.
-          </li>
+<footer>
+  <p>Curlycolons | Engineering, Robotics, and Technology</p>
+  <p>Learning, Building, and Creating.</p>
+</footer>
 
-          <li>
-            Designed and constructed an exoskeleton
-            with a torso and arms that allowed the
-            wearer to move comfortably.
-          </li>
-        </ul>
-      </div>
+<script>
 
-      <div class="card">
-        <h3>Transportation Technology</h3>
+/* LIGHT AND DARK MODE */
 
-        <ul>
-          <li>
-            Designed and built bridges, dragsters,
-            parachutes, flat roofs, and amusement park rides.
-          </li>
+function toggleTheme() {
+  document.body.classList.toggle("light");
 
-          <li>
-            Built a paper house with a flat roof that
-            successfully supported 26 pounds.
-          </li>
+  const button = document.querySelector(".theme-button");
 
-          <li>
-            Learned about structural design, materials,
-            and creating strong, functional projects.
-          </li>
-        </ul>
-      </div>
+  if (document.body.classList.contains("light")) {
+    button.textContent = "🌙 Switch to Dark Mode";
+  } else {
+    button.textContent = "☀️ Switch to Light Mode";
+  }
+}
 
-      <div class="card">
-        <h3>Minecraft Building</h3>
+/* STRUCTURAL ENGINEERING GAME */
 
-        <ul>
-          <li>
-            Built detailed castles, forts, mansions,
-            and cities.
-          </li>
+function checkShape(answer) {
+  const result = document.getElementById("shape-result");
 
-          <li>
-            Designed realistic structures with furniture
-            and detailed interior layouts.
-          </li>
+  if (answer === "triangle") {
+    result.textContent =
+      "✓ Correct! Triangles help structures resist changes in shape.";
+  } else {
+    result.textContent =
+      "Not quite! Think about which shape stays rigid when connected.";
+  }
+}
 
-          <li>
-            Developed creativity and planning skills
-            through building projects.
-          </li>
-        </ul>
-      </div>
-    </section>
+/* MECHANICAL ENGINEERING GAME */
 
-    <!-- ROBOTICS -->
+function checkGear(answer) {
+  const result = document.getElementById("gear-result");
 
-    <section id="robotics">
-      <h2>Robotics Experience</h2>
+  if (answer === "motion") {
+    result.textContent =
+      "✓ Correct! Gears can change rotational speed, torque, and direction.";
+  } else {
+    result.textContent =
+      "Not quite! Think about what happens when two different-sized gears connect.";
+  }
+}
 
-      <div class="card">
-        <h3>VEX Robotics - 5th Grade</h3>
+/* REACTION TEST */
 
-        <ul>
-          <li>
-            Worked with a team to build and program
-            a Mars rover.
-          </li>
+let reactionStart;
+let reactionTimer;
+let reactionState = "idle";
 
-          <li>
-            Helped identify and fix coding errors
-            that initially prevented the robot
-            from working properly.
-          </li>
+function reactionClick() {
+  const button = document.getElementById("reaction-button");
+  const result = document.getElementById("reaction-result");
 
-          <li>
-            Worked with teammates to improve the
-            robot until it became one of the
-            best-performing robots in the class.
-          </li>
+  if (reactionState === "idle" || reactionState === "finished") {
 
-          <li>
-            Learned the importance of teamwork,
-            patience, and problem-solving.
-          </li>
-        </ul>
-      </div>
+    reactionState = "waiting";
+    button.className = "reaction-button waiting";
+    button.textContent = "Wait for green...";
+    result.textContent = "Get ready!";
 
-      <div class="card">
-        <h3>VEX Robotics - 8th Grade</h3>
+    const delay = 1500 + Math.random() * 2500;
 
-        <ul>
-          <li>
-            Was invited to participate in the
-            8th-grade VEX Robotics program.
-          </li>
+    reactionTimer = setTimeout(function() {
+      reactionState = "ready";
+      reactionStart = performance.now();
 
-          <li>
-            Continued exploring robotics and
-            developing engineering skills.
-          </li>
-        </ul>
-      </div>
-    </section>
+      button.className = "reaction-button ready";
+      button.textContent = "CLICK NOW!";
+      result.textContent = "GO!";
+    }, delay);
 
-    <!-- EDUCATION -->
+  } else if (reactionState === "waiting") {
 
-    <section id="education">
-      <h2>Education</h2>
+    clearTimeout(reactionTimer);
+    reactionState = "finished";
 
-      <div class="card">
-        <h3>Relevant Classes and Activities</h3>
+    button.className = "reaction-button";
+    button.textContent = "Try Again";
 
-        <ul>
-          <li>Transportation Technology</li>
-          <li>Industrial Arts / Woodworking</li>
-          <li>VEX Robotics</li>
-        </ul>
-      </div>
-    </section>
+    result.textContent =
+      "Too early! Wait until the button turns green.";
 
-    <!-- INDEPENDENT LEARNING -->
+  } else if (reactionState === "ready") {
 
-    <section id="learning">
-      <h2>Independent Learning</h2>
+    const reactionTime = Math.round(
+      performance.now() - reactionStart
+    );
 
-      <div class="card">
-        <h3>Python Programming</h3>
+    reactionState = "finished";
 
-        <ul>
-          <li>
-            Started independently learning Python.
-          </li>
+    button.className = "reaction-button";
+    button.textContent = "Try Again";
 
-          <li>
-            Working on improving programming knowledge
-            and logical thinking skills.
-          </li>
+    result.textContent =
+      "Your reaction time: " + reactionTime + " ms!";
+  }
+}
 
-          <li>
-            Interested in learning how programming
-            can be used in robotics and engineering.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- FUTURE GOALS -->
-
-    <section id="future">
-      <h2>Future Interests and Goals</h2>
-
-      <p>
-        I hope to continue learning about engineering,
-        robotics, electronics, and computer science.
-        I enjoy taking ideas and figuring out how to
-        make them work in real life.
-      </p>
-
-      <p>
-        I want to improve my skills, take on more
-        challenging projects, and eventually use
-        what I learn to create solutions to
-        everyday problems.
-      </p>
-
-      <p>
-        My goal is to become an engineer who creates
-        practical solutions to everyday problems
-        while keeping them as simple, cost-effective,
-        and resourceful as possible.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- BOTTOM OF WEBSITE -->
-
-  <footer>
-    <p>Curlycolons | Engineering, Robotics, and Technology</p>
-    <p>Learning, Building, and Creating.</p>
-  </footer>
+</script>
 
 </body>
 </html>
