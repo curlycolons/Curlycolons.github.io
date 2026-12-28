@@ -153,6 +153,14 @@ p {
   border-radius: 20px;
   font-size: 14px;
   border: 1px solid var(--border);
+  transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  cursor: default;
+}
+
+.skill:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: var(--accent);
+  background: var(--intro);
 }
 
 .card {
@@ -184,6 +192,11 @@ details summary {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  transition: background 0.25s;
+}
+
+details summary:hover {
+  background: var(--intro);
 }
 
 details summary::-webkit-details-marker {
@@ -191,17 +204,46 @@ details summary::-webkit-details-marker {
 }
 
 details summary::after {
-  content: "+";
-  font-size: 24px;
+  content: "＋";
+  font-size: 21px;
+  transition: transform 0.3s;
 }
 
 details[open] summary::after {
   content: "−";
+  transform: rotate(180deg);
 }
 
 .details-content {
   padding: 0 22px 22px;
   border-top: 1px solid var(--border);
+  animation: reveal 0.35s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-content ul {
+  margin-top: 18px;
+}
+
+.details-content p {
+  background: var(--intro);
+  border-left: 3px solid var(--accent);
+  padding: 12px 15px;
+  border-radius: 5px;
+}
+
+.details-content li {
+  margin-bottom: 10px;
 }
 
 ul {
@@ -212,12 +254,74 @@ li {
   margin-bottom: 8px;
 }
 
+/* INTERACTIVE EXPLORATION */
+
+.explore-hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 20px;
+}
+
+details.card summary:focus-visible,
+button:focus-visible,
+nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.explore-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.progress-area {
+  margin-bottom: 22px;
+  background: var(--card);
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--tag);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.35s ease;
+}
+
 .game-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
   margin-bottom: 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.game-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
 }
 
 .game-card h3 {
@@ -308,6 +412,18 @@ footer {
   .card {
     padding: 18px;
   }
+
+  .explore-label {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
@@ -370,10 +486,23 @@ footer {
 
 <section id="projects">
   <h2>Projects and Experience</h2>
-  <p>Click on a project to see more information.</p>
+  <p>Explore my projects! Click any card to uncover what I built and what I learned.</p>
 
-  <details class="card">
-    <summary>LEGO Technic Builds</summary>
+  <div class="progress-area">
+    <div class="progress-text">
+      <span>Project exploration</span>
+      <span id="project-progress-text">0 of 4 explored</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="project-progress"></div>
+    </div>
+  </div>
+
+  <details class="card explore-card">
+    <summary>
+      🏎️ LEGO Technic Builds
+      <span class="explore-label">CLICK TO EXPLORE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Built many LEGO Technic sets, including a Corvette, Ford Mustang, Bugatti Bolide, F1 Race Car, Jeep, and Ford GT.</li>
@@ -385,8 +514,11 @@ footer {
     </div>
   </details>
 
-  <details class="card">
-    <summary>Independent Cardboard Projects</summary>
+  <details class="card explore-card">
+    <summary>
+      🛠️ Independent Cardboard Projects
+      <span class="explore-label">CLICK TO EXPLORE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Designed and built projects entirely from scratch without using instructions or tutorials.</li>
@@ -398,8 +530,11 @@ footer {
     </div>
   </details>
 
-  <details class="card">
-    <summary>Transportation Technology</summary>
+  <details class="card explore-card">
+    <summary>
+      🌉 Transportation Technology
+      <span class="explore-label">CLICK TO EXPLORE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Designed and built bridges, dragsters, parachutes, flat roofs, and amusement park rides.</li>
@@ -410,8 +545,11 @@ footer {
     </div>
   </details>
 
-  <details class="card">
-    <summary>Minecraft Building</summary>
+  <details class="card explore-card">
+    <summary>
+      🏰 Minecraft Building
+      <span class="explore-label">CLICK TO EXPLORE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Built detailed castles, forts, mansions, and cities.</li>
@@ -425,9 +563,13 @@ footer {
 
 <section id="robotics">
   <h2>Robotics Experience</h2>
+  <p>Discover my robotics experience by opening each challenge!</p>
 
-  <details class="card">
-    <summary>VEX Robotics - 5th Grade</summary>
+  <details class="card explore-card">
+    <summary>
+      🤖 VEX Robotics - 5th Grade
+      <span class="explore-label">REVEAL EXPERIENCE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Worked with a team to build and program a Mars rover.</li>
@@ -438,8 +580,11 @@ footer {
     </div>
   </details>
 
-  <details class="card">
-    <summary>VEX Robotics - 8th Grade</summary>
+  <details class="card explore-card">
+    <summary>
+      ⚙️ VEX Robotics - 8th Grade
+      <span class="explore-label">REVEAL EXPERIENCE</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Was invited to participate in the 8th-grade VEX Robotics program.</li>
@@ -451,20 +596,28 @@ footer {
 
 <section id="education">
   <h2>Education</h2>
-  <div class="card">
-    <h3>Relevant Classes and Activities</h3>
-    <ul>
-      <li>Transportation Technology</li>
-      <li>Industrial Arts / Woodworking</li>
-      <li>VEX Robotics</li>
-    </ul>
-  </div>
+  <details class="card explore-card">
+    <summary>
+      📚 Relevant Classes and Activities
+      <span class="explore-label">DISCOVER</span>
+    </summary>
+    <div class="details-content">
+      <ul>
+        <li>Transportation Technology</li>
+        <li>Industrial Arts / Woodworking</li>
+        <li>VEX Robotics</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
 <section id="learning">
   <h2>Independent Learning</h2>
-  <details class="card">
-    <summary>Python Programming</summary>
+  <details class="card explore-card">
+    <summary>
+      💻 Python Programming
+      <span class="explore-label">UNLOCK DETAILS</span>
+    </summary>
     <div class="details-content">
       <ul>
         <li>Started independently learning Python.</li>
@@ -487,7 +640,7 @@ footer {
       <button class="game-button" onclick="checkShape('triangle')">Triangle</button>
       <button class="game-button" onclick="checkShape('line')">Straight Line</button>
     </div>
-    <div id="shape-result" class="game-result"></div>
+    <div id="shape-result" class="game-result" aria-live="polite"></div>
   </div>
 
   <div class="game-card">
@@ -498,7 +651,7 @@ footer {
       <button class="game-button" onclick="checkGear('motion')">Speed and direction of rotation</button>
       <button class="game-button" onclick="checkGear('weight')">Object weight</button>
     </div>
-    <div id="gear-result" class="game-result"></div>
+    <div id="gear-result" class="game-result" aria-live="polite"></div>
   </div>
 
   <div class="game-card">
@@ -507,7 +660,7 @@ footer {
     <button id="reaction-button" class="reaction-button" onclick="reactionClick()">
       Start Reaction Test
     </button>
-    <div id="reaction-result" class="game-result">
+    <div id="reaction-result" class="game-result" aria-live="polite">
       Ready when you are!
     </div>
   </div>
@@ -559,6 +712,26 @@ function toggleTheme() {
     button.textContent = "☀️ Switch to Light Mode";
   }
 }
+
+/* INTERACTIVE PROJECT EXPLORATION */
+
+const projectCards = document.querySelectorAll("#projects .explore-card");
+const progressBar = document.getElementById("project-progress");
+const progressText = document.getElementById("project-progress-text");
+
+function updateProgress() {
+  const explored = [...projectCards].filter(card => card.open).length;
+  const total = projectCards.length;
+
+  progressText.textContent = `${explored} of ${total} explored`;
+  progressBar.style.width = `${(explored / total) * 100}%`;
+}
+
+projectCards.forEach(card => {
+  card.addEventListener("toggle", updateProgress);
+});
+
+updateProgress();
 
 /* STRUCTURAL ENGINEERING GAME */
 
