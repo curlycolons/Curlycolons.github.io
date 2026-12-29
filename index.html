@@ -503,13 +503,15 @@ footer p {
     </div>
   </div>
 
- <details class="card explore-card">
+
+<details class="card explore-card">
   <summary>
     🏎️ LEGO Technic Builds
     <span class="explore-label">CLICK TO EXPLORE</span>
   </summary>
 
   <div class="details-content">
+
     <ul>
       <li>Built many LEGO Technic sets, including a Corvette, Ford Mustang, Bugatti Bolide, F1 Race Car, Jeep, and Ford GT.</li>
       <li>Completed the Ford GT at age 11, despite the set being recommended for ages 18 and up.</li>
@@ -517,108 +519,253 @@ footer p {
       <li>Developed an interest in understanding how different mechanical parts work together.</li>
     </ul>
 
-    <!-- LEGO TECHNIC IMAGE GALLERY -->
+    <!-- GALLERY INTRODUCTION -->
+
+    <div style="
+      margin-top: 30px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    ">
+      <h3 style="
+        margin: 0;
+        font-size: 22px;
+      ">
+        My LEGO Technic Collection
+      </h3>
+
+      <p style="
+        color: var(--muted);
+        margin: 4px 0 0;
+        font-size: 14px;
+      ">
+        A collection of mechanical builds and engineering-inspired designs.
+      </p>
+    </div>
+
+    <!-- VEHICLE GALLERY -->
 
     <div style="
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-      margin: 25px 0;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 20px;
+      margin: 20px 0 30px;
     ">
 
       <!-- CORVETTE -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/corvette.JPG"
-             alt="LEGO Technic Corvette"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          Corvette
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/corvette.JPG"
+               alt="LEGO Technic Corvette"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">Corvette</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Sports Car
+          </p>
+        </div>
       </div>
 
       <!-- FORD MUSTANG -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/ford-mustang.JPG"
-             alt="LEGO Technic Ford Mustang"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          Ford Mustang
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/ford-mustang.JPG"
+               alt="LEGO Technic Ford Mustang"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">Ford Mustang</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Muscle Car
+          </p>
+        </div>
       </div>
 
       <!-- BUGATTI BOLIDE -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/bugatti-bolide.JPG"
-             alt="LEGO Technic Bugatti Bolide"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          Bugatti Bolide
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/bugatti-bolide.JPG"
+               alt="LEGO Technic Bugatti Bolide"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">Bugatti Bolide</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Hypercar
+          </p>
+        </div>
       </div>
 
       <!-- F1 RACE CAR -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/f1-car.JPG"
-             alt="LEGO Technic F1 Race Car"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          F1 Race Car
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/f1-car.JPG"
+               alt="LEGO Technic F1 Race Car"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">F1 Race Car</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Formula Racing
+          </p>
+        </div>
       </div>
 
       <!-- JEEP -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/jeep.JPG"
-             alt="LEGO Technic Jeep"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          Jeep
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/jeep.JPG"
+               alt="LEGO Technic Jeep"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">Jeep</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Off-Road Vehicle
+          </p>
+        </div>
       </div>
 
       <!-- FORD GT -->
+
       <div style="
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      ">
-        <img src="images/ford-gt.JPG"
-             alt="LEGO Technic Ford GT"
-             style="width: 100%; height: auto; border-radius: 7px; display: block;">
-        <p style="text-align: center; color: var(--muted); margin: 10px 0 0;">
-          Ford GT
-        </p>
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s, border-color 0.25s;
+      "
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='var(--accent)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+
+        <div style="overflow: hidden;">
+          <img src="images/ford-gt.JPG"
+               alt="LEGO Technic Ford GT"
+               style="
+                 width: 100%;
+                 height: 190px;
+                 object-fit: cover;
+                 display: block;
+                 transition: transform 0.3s;
+               "
+               onmouseover="this.style.transform='scale(1.05)'"
+               onmouseout="this.style.transform='scale(1)'">
+        </div>
+
+        <div style="padding: 16px;">
+          <h3 style="margin: 0; font-size: 18px;">Ford GT</h3>
+          <p style="color: var(--muted); font-size: 13px; margin: 5px 0 0;">
+            LEGO Technic Supercar
+          </p>
+        </div>
       </div>
 
     </div>
 
-    <p><strong>What I learned:</strong> Mechanical systems, patience, following complex instructions, and attention to detail.</p>
+    <!-- WHAT I LEARNED -->
+
+    <p>
+      <strong>What I learned:</strong>
+      Mechanical systems, patience, following complex instructions,
+      and attention to detail.
+    </p>
+
   </div>
 </details>
 
